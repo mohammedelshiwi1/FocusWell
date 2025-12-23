@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusWell - الرئيسية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #fdf0d5;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(0, 48, 73, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(102, 155, 188, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fdf0d5;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #669bbc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fdf0d5;
+        }
+
+        .nav-user {
+            color: #669bbc;
+            font-size: 14px;
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 1px solid #780000;
+            color: #fdf0d5;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-logout:hover {
+            background: #780000;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(120, 0, 0, 0.4) 0%, rgba(0, 48, 73, 0.6) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 30px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fdf0d5;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: #669bbc;
+            font-weight: 400;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #fdf0d5;
+            border-right: 4px solid #c1121f;
+            padding-right: 20px;
+        }
+
+        /* Posts Section */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .post-card {
+            background: rgba(0, 48, 73, 0.6);
+            border: 1px solid rgba(102, 155, 188, 0.3);
+            border-radius: 8px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            border-color: #669bbc;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .post-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #fdf0d5;
+        }
+
+        .post-content {
+            color: #669bbc;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: rgba(102, 155, 188, 0.7);
+            padding-top: 15px;
+            border-top: 1px solid rgba(102, 155, 188, 0.2);
+        }
+
+        .comments-count {
+            background: rgba(120, 0, 0, 0.3);
+            padding: 4px 12px;
+            border-radius: 12px;
+            color: #fdf0d5;
+        }
+
+        /* Comments Section */
+        .comment-card {
+            background: rgba(0, 48, 73, 0.4);
+            border: 1px solid rgba(102, 155, 188, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .comment-user {
+            font-weight: 600;
+            color: #669bbc;
+        }
+
+        .comment-date {
+            font-size: 13px;
+            color: rgba(102, 155, 188, 0.6);
+        }
+
+        .comment-content {
+            color: #fdf0d5;
+            line-height: 1.7;
+        }
+
+        .comment-post-ref {
+            font-size: 13px;
+            color: rgba(102, 155, 188, 0.7);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(102, 155, 188, 0.1);
+        }
+
+        /* Form Styles */
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(102, 155, 188, 0.3);
+            border-radius: 6px;
+            background: rgba(0, 48, 73, 0.4);
+            color: #fdf0d5;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #669bbc;
+            box-shadow: 0 0 0 2px rgba(102, 155, 188, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: rgba(102, 155, 188, 0.6);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #669bbc;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">FocusWell</div>
+            <ul class="nav-links">
+                <li><a href="/">الرئيسية</a></li>
+                <li><a href="#recovery-plan">خطة تعافي</a></li>
+                <li><a href="#prediction">التنبؤ</a></li>
+                <li><a href="#posts">المقالات</a></li>
+                <li><a href="#comments">التعليقات</a></li>
+            </ul>
+            <div>
+                {% if user.is_authenticated %}
+                    <span class="nav-user">مرحباً، {{ user.username }}</span>
+                    <a href="/logout/" class="btn-logout">تسجيل الخروج</a>
+                {% else %}
+                    <a href="/login/" class="btn-logout">تسجيل الدخول</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <canvas class="hero-canvas" id="heroCanvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">الذكاء الاصطناعي في مواجهة الإدمان الإلكتروني</h1>
+        </div>
+    </section>
+
+    <!-- Prediction Section -->
+    <section id="prediction" style="background: rgba(0, 48, 73, 0.8); padding: 60px 0;">
+        <div class="container">
+            <h2 class="section-title">تنبؤ مستوى الإدمان على الهاتف</h2>
+            <div class="post-card">
+                <form method="post">
+                    {% csrf_token %}
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px;">
+                        {% for field in prediction_form %}
+                            <div class="form-group">
+                                <label for="{{ field.id_for_label }}" style="display: block; color: #fdf0d5; font-weight: 600; margin-bottom: 5px;">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.help_text %}
+                                    <small style="display: block; color: #669bbc; margin-top: 5px; font-size: 12px;">{{ field.help_text }}</small>
+                                {% endif %}
+                                {% for error in field.errors %}
+                                    <small style="display: block; color: #c1121f; margin-top: 5px;">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <button type="submit" name="predict" style="background: #c1121f; color: #fdf0d5; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-top: 20px;">تنبؤ</button>
+                </form>
+                {% if prediction %}
+                    <div style="margin-top: 20px; padding: 20px; background: rgba(193, 18, 31, 0.2); border-radius: 8px; text-align: center;">
+                        <h3 style="color: #fdf0d5;">نتيجة التنبؤ: {{ prediction|floatformat:2 }}</h3>
+                        <p style="color: #669bbc;">مستوى الإدمان المتوقع (من 0 إلى 10، حيث 10 هو الأعلى)</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Add Post Section (Superuser Only) -->
+        {% if user.is_authenticated and user.is_superuser %}
+        <section class="add-post-section" style="margin-bottom: 60px;">
+            <h2 class="section-title">إضافة مقالة جديدة</h2>
+            <div class="post-card">
+                <form method="post" action="{% url 'add_post' %}">
+                    {% csrf_token %}
+                    <div style="margin-bottom: 20px;">
+                        <label for="{{ post_form.title.id_for_label }}" style="display: block; margin-bottom: 8px; color: #fdf0d5; font-weight: 600;">العنوان</label>
+                        {{ post_form.title }}
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label for="{{ post_form.content.id_for_label }}" style="display: block; margin-bottom: 8px; color: #fdf0d5; font-weight: 600;">المحتوى</label>
+                        {{ post_form.content }}
+                    </div>
+                    <button type="submit" style="background: #c1121f; color: #fdf0d5; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: background 0.3s;">إضافة المقالة</button>
+                </form>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Recovery Plan Section -->
+        <section id="recovery-plan" style="padding: 60px 0; background: rgba(255, 255, 255, 0.05); border-radius: 15px; margin: 40px 0;">
+            <div class="container">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 30px;">خطة تعافي</h2>
+                <p style="text-align: center; margin-bottom: 40px; font-size: 18px; color: #fdf0d5;">اختر مشكلتك واحصل على خطة تعافي مخصصة</p>
+                <div style="text-align: center;">
+                    <a href="{% url 'recovery_plan' %}" style="background: #007bff; color: #fff; padding: 15px 30px; border-radius: 10px; text-decoration: none; font-weight: 600; display: inline-block; transition: background 0.3s;">ابدأ خطة التعافي</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Posts Section -->
+        <section id="posts">
+            <h2 class="section-title">المقالات</h2>
+            
+            {% if posts %}
+                <div class="posts-grid">
+                    {% for post in posts %}
+                        <div class="post-card">
+                            <h3 class="post-title">{{ post.title }}</h3>
+                            <p class="post-content">{{ post.content|truncatewords:30 }}</p>
+                            <div class="post-meta">
+                                <span>{{ post.created_at|date:"Y/m/d" }}</span>
+                                <span class="comments-count">{{ post.comment_set.count }} تعليق</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">📄</div>
+                    <p>لا توجد مقالات حالياً</p>
+                </div>
+            {% endif %}
+        </section>
+
+        <!-- Add Comment Section (Authenticated Users) -->
+        {% if user.is_authenticated %}
+        <section class="add-comment-section" style="margin-bottom: 60px;">
+            <h2 class="section-title">إضافة تعليق</h2>
+            <div class="comment-card">
+                <form method="post" action="{% url 'add_comment' %}">
+                    {% csrf_token %}
+                    <div style="margin-bottom: 20px;">
+                        <label for="{{ comment_form.post.id_for_label }}" style="display: block; margin-bottom: 8px; color: #fdf0d5; font-weight: 600;">اختر المقالة</label>
+                        {{ comment_form.post }}
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label for="{{ comment_form.content.id_for_label }}" style="display: block; margin-bottom: 8px; color: #fdf0d5; font-weight: 600;">التعليق</label>
+                        {{ comment_form.content }}
+                    </div>
+                    <button type="submit" style="background: #669bbc; color: #0a0e27; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: background 0.3s;">إضافة التعليق</button>
+                </form>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Comments Section -->
+        <section id="comments">
+            <h2 class="section-title">أحدث التعليقات</h2>
+            
+            {% if comments %}
+                {% for comment in comments %}
+                    <div class="comment-card">
+                        <div class="comment-header">
+                            <span class="comment-user">{{ comment.user.username }}</span>
+                            <span class="comment-date">{{ comment.created_at|date:"Y/m/d H:i" }}</span>
+                        </div>
+                        <p class="comment-content">{{ comment.content }}</p>
+                        <p class="comment-post-ref">على المقالة: {{ comment.post.title }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">💬</div>
+                    <p>لا توجد تعليقات حالياً</p>
+                </div>
+            {% endif %}
+        </section>
+    </div>
+
+    <script>
+        // Hero Canvas - AI Brain Visualization
+        const canvas = document.getElementById('heroCanvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = 500;
+
+        const particles = [];
+        const particleCount = 100;
+        const connectionDistance = 120;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.8;
+                this.vy = (Math.random() - 0.5) * 0.8;
+                this.radius = Math.random() * 2 + 1;
+                this.opacity = Math.random() * 0.5 + 0.3;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                
+                // Gradient for particles
+                const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
+                gradient.addColorStop(0, `rgba(102, 155, 188, ${this.opacity})`);
+                gradient.addColorStop(1, `rgba(193, 18, 31, ${this.opacity * 0.3})`);
+                
+                ctx.fillStyle = gradient;
+                ctx.fill();
+            }
+        }
+
+        // Initialize particles
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        // Human silhouette nodes (representing human brain)
+        const humanNodes = [];
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+
+        // Create brain-like structure
+        for (let i = 0; i < 20; i++) {
+            const angle = (Math.PI * 2 * i) / 20;
+            const radius = 80 + Math.random() * 40;
+            humanNodes.push({
+                x: centerX + Math.cos(angle) * radius,
+                y: centerY - 50 + Math.sin(angle) * radius * 0.6,
+                pulse: Math.random() * Math.PI * 2
+            });
+        }
+
+        function drawConnections() {
+            // AI network connections
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < connectionDistance) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        const opacity = (1 - distance / connectionDistance) * 0.3;
+                        ctx.strokeStyle = `rgba(102, 155, 188, ${opacity})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function drawHumanBrain() {
+            // Draw brain structure
+            humanNodes.forEach((node, i) => {
+                node.pulse += 0.02;
+                const pulseSize = Math.sin(node.pulse) * 2 + 3;
+                
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, pulseSize, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(193, 18, 31, ${0.6 + Math.sin(node.pulse) * 0.2})`;
+                ctx.fill();
+
+                // Connect brain nodes
+                if (i < humanNodes.length - 1) {
+                    ctx.beginPath();
+                    ctx.moveTo(node.x, node.y);
+                    ctx.lineTo(humanNodes[i + 1].x, humanNodes[i + 1].y);
+                    ctx.strokeStyle = 'rgba(120, 0, 0, 0.3)';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+            });
+
+            // Connect last to first
+            ctx.beginPath();
+            ctx.moveTo(humanNodes[0].x, humanNodes[0].y);
+            ctx.lineTo(humanNodes[humanNodes.length - 1].x, humanNodes[humanNodes.length - 1].y);
+            ctx.strokeStyle = 'rgba(120, 0, 0, 0.3)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            drawConnections();
+            drawHumanBrain();
+            
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+        });
+    </script>
+</body>
+</html>

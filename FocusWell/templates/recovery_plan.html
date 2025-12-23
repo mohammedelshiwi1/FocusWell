@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة تعافي - FocusWell</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #fdf0d5;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(0, 48, 73, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(102, 155, 188, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fdf0d5;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #669bbc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fdf0d5;
+        }
+
+        .nav-user {
+            color: #669bbc;
+            font-size: 14px;
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 1px solid #780000;
+            color: #fdf0d5;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-logout:hover {
+            background: #780000;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #fdf0d5;
+            border-right: 4px solid #c1121f;
+            padding-right: 20px;
+        }
+
+        /* Form Styles */
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(102, 155, 188, 0.3);
+            border-radius: 6px;
+            background: rgba(0, 48, 73, 0.4);
+            color: #fdf0d5;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #669bbc;
+            box-shadow: 0 0 0 2px rgba(102, 155, 188, 0.2);
+        }
+
+        .form-control select {
+            background: rgba(0, 48, 73, 0.4);
+            color: #fdf0d5;
+        }
+
+        .form-control option {
+            background: #0a0e27;
+            color: #fdf0d5;
+        }
+
+        .btn-primary {
+            background: #c1121f;
+            color: #fdf0d5;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #780000;
+        }
+
+        .recovery-form {
+            background: rgba(0, 48, 73, 0.6);
+            border: 1px solid rgba(102, 155, 188, 0.3);
+            border-radius: 8px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #fdf0d5;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">FocusWell</div>
+            <ul class="nav-links">
+                <li><a href="/">الرئيسية</a></li>
+                <li><a href="#recovery-plan">خطة تعافي</a></li>
+                <li><a href="#prediction">التنبؤ</a></li>
+                <li><a href="#posts">المقالات</a></li>
+                <li><a href="#comments">التعليقات</a></li>
+            </ul>
+            <div>
+                {% if user.is_authenticated %}
+                    <span class="nav-user">مرحباً، {{ user.username }}</span>
+                    <a href="/logout/" class="btn-logout">تسجيل الخروج</a>
+                {% else %}
+                    <a href="/login/" class="btn-logout">تسجيل الدخول</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="section-title">خطة تعافي</h2>
+        <p style="text-align: center; margin-bottom: 40px; font-size: 18px; color: #669bbc;">اختر مشكلتك واحصل على خطة تعافي مخصصة كملف PDF</p>
+        <div class="recovery-form">
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="{{ form.email.id_for_label }}" class="form-label">{{ form.email.label }}</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <div style="color: #c1121f; font-size: 14px;">{{ form.email.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.problem.id_for_label }}" class="form-label">{{ form.problem.label }}</label>
+                    {{ form.problem }}
+                    {% if form.problem.errors %}
+                        <div style="color: #c1121f; font-size: 14px;">{{ form.problem.errors }}</div>
+                    {% endif %}
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">احصل على خطة التعافي</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
